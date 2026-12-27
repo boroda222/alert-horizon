@@ -1,42 +1,39 @@
 # Alert Horizon | Polska & Україна
 
-Responsive, bilingual air-alert dashboard prototype for Poland and Ukraine, with four live world clocks.
+Bilingual responsive dashboard for Poland and Ukraine, with four world clocks. MIT licensed.
 
-## What is included
-- Two equal desktop panels; stacked on small screens.
-- Poland map by voivodeship, colour-coded from *validated* regional warning records.
-- Ukrainian panel reserved for a future official data integration. No fictional statuses.
-- Tampa, London, Poznań and Lviv clocks, with automatic daylight-saving offsets.
-- System / light / dark themes and adjustable polling, saved in local storage.
-- Inline base64 SVG gear icon and favicon, no JavaScript frameworks.
-- MIT license.
+## Deploy with GitHub → Cloudflare Workers
 
-## Important: prototype data adapter
-The HTML expects `/api/alerts.json` with `{ "alerts": [{ "voivodeship": "podkarpackie", "powiat": "rzeszowski", "type": "air", "started_at": "2026-12-26T12:00:00+01:00" }] }`.
+1. Keep `public/index.html`, `src/worker.js`, `wrangler.jsonc`, and `package.json` in the repository.
+2. Keep your existing `public/poland.geojson` from the previous deployment. It is **not** bundled in this update.
+3. In Cloudflare Workers Builds, connect the repository and `main` branch, root `/`, build command blank, deploy command `npx wrangler deploy`.
+4. Push changes to `main`. Workers Builds deploys automatically.
+5. Test `/api/alerts.json` and confirm `verified: true` before relying on colours.
 
-`server.py` is a conservative **experimental RSO XML adapter**. The RSO feed schema and validity fields have **not been verified against a successful live response** in this environment. It deliberately fails closed (shows unavailable, not safe) if it cannot parse/validate upstream data. It must be tested against real messages and cancellation semantics before relying on it. RSO alerts do not establish whether sirens are sounding. The dashboard is not an official warning system.
+## Important live data limitation
 
-## Map geometry (required)
-Download the MIT-licensed simplified GeoJSON from [ppatrzyk/polska-geojson](https://github.com/ppatrzyk/polska-geojson/blob/master/wojewodztwa/wojewodztwa-min.geojson) and save it alongside `index.html` as **`poland.geojson`**. The source host blocked downloads from the build environment, so this third-party file is not bundled. The app will explicitly report missing geometry until added. Verify that the source's region-name property matches one of `name`, `nazwa`, `NAME_1`, `wojewodztwo`, `JPT_NAZWA_` in the map reader, and adapt if needed.
+The Worker fetches the official public RSO JSON feed documented at https://komunikaty.tvp.pl/Info/Integration. It expects a `newses` array (observed in third-party integration examples), and **requires explicit start and end validity fields**. These fields have not yet been confirmed from a successful live feed response in this environment. If the schema differs or validity is ambiguous, the endpoint returns HTTP 503 and the UI shows **data unavailable**. This is intentional: publication timestamps, stale notices, and cancellation messages must never be interpreted as an active alarm. The Worker does **not** yet integrate RCB separately. Do not describe this as verified live air-raid coverage until tested with actual messages.
 
-## Run locally
+A current RSO message is not proof that sirens are sounding. An empty list is not proof of physical safety. Follow official RCB/RSO alerts and local instructions.
 
-    python3 server.py
+## Files
 
-Open `http://localhost:8000`. Python 3.9+ recommended. No pip dependencies.
+- `public/index.html`: bilingual dashboard, map, clocks, settings.
+- `public/poland.geojson`: bring forward from your existing repo (MIT geometry from https://github.com/ppatrzyk/polska-geojson).
+- `src/worker.js`: RSO adapter, explicit validity checks, API endpoint.
+- `tests/worker.test.js`: unit tests for active/expired/missing validity and drills.
+- `wrangler.jsonc`: Cloudflare deployment.
 
-For GitHub Pages, deploy the static files and configure an independently hosted JSON API: static GitHub Pages cannot run `server.py`. Change the URL `api/alerts.json` in `index.html` to your HTTPS endpoint, enable CORS on that endpoint, and validate response freshness. Do not publish unverified or stale records as live alerts.
+Run `npm test` or `node --test tests/*.test.js` locally.
 
-## Browser support
-Uses CSS Grid, SVG, XHR and Intl time zones; intended for Safari 15+, modern Safari/Chrome, and modern WebOS browsers. **Device-by-device testing is still required**, particularly WebOS and older Safari. The `<dialog>` settings element requires Safari 15.4+; a basic fallback is included.
+## Browser compatibility
 
-## Sources and credits
-- Official RSO integration guide: https://komunikaty.tvp.pl/Info/Integration
-- RCB: https://www.gov.pl/web/rcb/komunikaty
-- Poland GeoJSON: https://github.com/ppatrzyk/polska-geojson (MIT)
-- Independent reference: https://github.com/casper-assistant-ai/alerty-pl
+Uses CSS Grid, SVG, XMLHttpRequest and Intl. Intended for Safari 15.4+, current Safari/Chrome and modern LG webOS browsers. No physical-device testing was possible here. Test on iPadOS 15.8.8, iOS Safari, Android Chrome, macOS Safari and LG webOS before treating compatibility as confirmed. `dialog` fallback is basic; adjust if older WebOS has issues.
 
-This project is not affiliated with Polish or Ukrainian authorities. Follow official emergency instructions and SMS alerts.
+## Credits
+
+Alert data: RSO/TVP; geographic boundaries: ppatrzyk/polska-geojson (MIT). Independent civic information project, not affiliated with emergency authorities.
 
 ## License
-MIT, see [LICENSE](LICENSE).
+
+MIT, see LICENSE.
