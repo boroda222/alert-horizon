@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "purpose": "Map label and API region lookup configuration; this file does not contain geographic boundaries or live alerts.",
+  "geometry_files": {
+    "oblasts": "ukraine-oblasts.geojson",
+    "raions": "ukraine-raions.geojson",
+    "hromadas": "ukraine-hromadas.geojson"
+  },
+  "api": {
+    "source": "tryvoha.online",
+    "regions": "https://tryvoha.online/api/v1/regions",
+    "alerts": "https://tryvoha.online/api/v1/alerts",
+    "stale_field": "stale"
+  },
+  "regions": [
+    {
+      "name_uk": "Вінницька область",
+      "center_uk": "Вінниця",
+      "api_slug_hint": "vinnycka"
+    },
+    {
+      "name_uk": "Волинська область",
+      "center_uk": "Луцьк",
+      "api_slug_hint": "volynska"
+    },
+    {
+      "name_uk": "Дніпропетровська область",
+      "center_uk": "Дніпро",
+      "api_slug_hint": "dnipropetrovska"
+    },
+    {
+      "name_uk": "Донецька область",
+      "center_uk": "Донецьк",
+      "api_slug_hint": "donecka"
+    },
+    {
+      "name_uk": "Житомирська область",
+      "center_uk": "Житомир",
+      "api_slug_hint": "zhytomyrska"
+    },
+    {
+      "name_uk": "Закарпатська область",
+      "center_uk": "Ужгород",
+      "api_slug_hint": "zakarpatska"
+    },
+    {
+      "name_uk": "Запорізька область",
+      "center_uk": "Запоріжжя",
+      "api_slug_hint": "zaporizka"
+    },
+    {
+      "name_uk": "Івано-Франківська область",
+      "center_uk": "Івано-Франківськ",
+      "api_slug_hint": "ivano-frankivska"
+    },
+    {
+      "name_uk": "Київська область",
+      "center_uk": "Київ",
+      "api_slug_hint": "kyivska"
+    },
+    {
+      "name_uk": "Кіровоградська область",
+      "center_uk": "Кропивницький",
+      "api_slug_hint": "kirovogradska"
+    },
+    {
+      "name_uk": "Луганська область",
+      "center_uk": "Луганськ",
+      "api_slug_hint": "luganska"
+    },
+    {
+      "name_uk": "Львівська область",
+      "center_uk": "Львів",
+      "api_slug_hint": "lvivska"
+    },
+    {
+      "name_uk": "Миколаївська область",
+      "center_uk": "Миколаїв",
+      "api_slug_hint": "mykolaivska"
+    },
+    {
+      "name_uk": "Одеська область",
+      "center_uk": "Одеса",
+      "api_slug_hint": "odeska"
+    },
+    {
+      "name_uk": "Полтавська область",
+      "center_uk": "Полтава",
+      "api_slug_hint": "poltavska"
+    },
+    {
+      "name_uk": "Рівненська область",
+      "center_uk": "Рівне",
+      "api_slug_hint": "rivnenska"
+    },
+    {
+      "name_uk": "Сумська область",
+      "center_uk": "Суми",
+      "api_slug_hint": "sumska"
+    },
+    {
+      "name_uk": "Тернопільська область",
+      "center_uk": "Тернопіль",
+      "api_slug_hint": "ternopilska"
+    },
+    {
+      "name_uk": "Харківська область",
+      "center_uk": "Харків",
+      "api_slug_hint": "kharkivska"
+    },
+    {
+      "name_uk": "Херсонська область",
+      "center_uk": "Херсон",
+      "api_slug_hint": "khersonska"
+    },
+    {
+      "name_uk": "Хмельницька область",
+      "center_uk": "Хмельницький",
+      "api_slug_hint": "khmelnycka"
+    },
+    {
+      "name_uk": "Черкаська область",
+      "center_uk": "Черкаси",
+      "api_slug_hint": "cherkaska"
+    },
+    {
+      "name_uk": "Чернівецька область",
+      "center_uk": "Чернівці",
+      "api_slug_hint": "chernivecka"
+    },
+    {
+      "name_uk": "Чернігівська область",
+      "center_uk": "Чернігів",
+      "api_slug_hint": "chernigivska"
+    },
+    {
+      "name_uk": "м. Київ",
+      "center_uk": "Київ",
+      "api_slug_hint": "kyiv"
+    }
+  ]
+}
